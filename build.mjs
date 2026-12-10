@@ -13,9 +13,9 @@ const FLOW = [
   { stem: 'Card200', page: 'Card200.html', name: '200-day card' },
   { stem: 'CardYear', page: 'CardYear.html', name: 'Full-year card' },
   { stem: 'FeedAnnouncements', page: 'FeedAnnouncements.html', name: 'School announcements' },
-  { stem: 'PrizeList', page: 'prizes.html', name: 'Prize list' }
+  { stem: 'PrizeList', page: 'prize-list.html', name: 'Prize list' }
 ];
-const pageOf = { Prizes: 'prizes.html' };
+const pageOf = { Prizes: 'prize-list.html' };
 for (const s of FLOW) pageOf[s.stem] = s.page;
 
 fs.rmSync(out, { recursive: true, force: true });
