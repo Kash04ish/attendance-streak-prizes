@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#BB2139">
+<title>Feed streak announcements</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Fredoka:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#BB2139}a:hover{color:#8E1A2D}
+button{font-family:inherit}
+.cf{position:absolute;top:-14px}
+.av{border-radius:50%;overflow:hidden;display:block}
+@media (prefers-reduced-motion: no-preference){
+.rays{animation:spin 30s linear infinite}
+.drift{animation:drift 14s ease-in-out infinite alternate}
+.cf{animation:fall linear infinite}
+.enter{animation:enter .55s cubic-bezier(.3,1.5,.5,1) both}
+.ribbon{animation:ribbon .5s cubic-bezier(.3,1.5,.5,1) .15s both}
+.bob{animation:bob 2.6s ease-in-out infinite}
+.sway{animation:sway 3.4s ease-in-out infinite}
+.bubble{animation:bubble .35s cubic-bezier(.3,1.6,.5,1) both}
+.clap{animation:clap .4s cubic-bezier(.3,1.8,.5,1)}
+.grow{animation:grow 1.2s cubic-bezier(.2,.8,.2,1) .3s both}
+.open{animation:open .3s ease-out both}
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+@keyframes fall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(300px) rotate(420deg)}}
+@keyframes enter{from{opacity:0;transform:translateY(24px) scale(.7)}}
+@keyframes ribbon{from{opacity:0;transform:scale(.6)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes sway{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+@keyframes bubble{from{opacity:0;transform:translateY(6px) scale(.7)}}
+@keyframes clap{from{transform:scale(1.5)}}
+@keyframes grow{from{width:0}}
+@keyframes open{from{opacity:0;transform:translateY(-6px)}}
+</style>
+<style>html{background:#EFEFF1;-webkit-tap-highlight-color:transparent}#app{display:flex;justify-content:center}#app>*{flex-shrink:0}</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div style="width: 100%; max-width: 390px; margin: 0 auto; box-sizing: border-box; padding: 8px 0 24px; background: #EFEFF1; font-family: Inter, sans-serif; color: #231F20; display: flex; flex-direction: column; gap: 8px">
+<a href="index.html" style="margin-top: -8px; min-height: 52px; box-sizing: border-box; padding: 0 12px; background: #FFFFFF; border-bottom: 1px solid #E4E1E1; color: #231F20; font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path></svg>Back to feed</a>
+<sc-for list="{{posts}}" as="p" hint-placeholder-count="3">
+<article style="background: #FFFFFF; padding: 16px 16px 8px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<div style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; background: #BB2139; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"></path><path d="M5 21V10l7-5 7 5v11"></path><path d="M10 21v-5h4v5"></path></svg></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; justify-content: space-between; gap: 8px; align-items: center"><span style="font-size: 14px; font-weight: 700; text-transform: uppercase">[School name]</span><span style="flex-shrink: 0; padding: 3px 8px; border-radius: 10px; background: #FFF4DB; color: #8A5A00; font-size: 11px; font-weight: 700">Announcement</span></div>
+<span style="font-size: 12px; color: #6B6F78">Attendance desk · {{p.date}}</span>
+</div>
+</div>
+<span style="font-size: 15px; line-height: 1.45">{{p.intro}}</span>
+
+<div style="position: relative; width: 358px; height: 290px; border-radius: 18px; overflow: hidden; background: #4BA3E3">
+<svg class="rays" width="520" height="520" viewBox="0 0 520 520" aria-hidden="true" style="position: absolute; left: -81px; top: -150px">
+<path d="M260 260 L240 0 L280 0 Z M260 260 L520 240 L520 280 Z M260 260 L280 520 L240 520 Z M260 260 L0 280 L0 240 Z M260 260 L430 40 L456 64 Z M260 260 L480 430 L456 456 Z M260 260 L90 480 L64 456 Z M260 260 L40 90 L64 64 Z M260 260 L360 10 L392 22 Z M260 260 L510 360 L498 392 Z M260 260 L160 510 L128 498 Z M260 260 L10 160 L22 128 Z" fill="#FFFFFF" opacity="0.13"></path>
+</svg>
+<div class="drift" aria-hidden="true" style="position: absolute; left: -10px; top: 70px"><svg width="110" height="44" viewBox="0 0 110 44"><path d="M14 40 a14 14 0 0 1 4-27 a20 20 0 0 1 36-6 a16 16 0 0 1 28 6 a14 14 0 0 1 14 27 Z" fill="#FFFFFF" opacity="0.9"></path></svg></div>
+<div class="drift" aria-hidden="true" style="position: absolute; right: -16px; top: 46px; animation-delay: -6s"><svg width="120" height="46" viewBox="0 0 110 44"><path d="M14 40 a14 14 0 0 1 4-27 a20 20 0 0 1 36-6 a16 16 0 0 1 28 6 a14 14 0 0 1 14 27 Z" fill="#FFFFFF" opacity="0.85"></path></svg></div>
+<svg width="358" height="90" viewBox="0 0 358 90" aria-hidden="true" style="position: absolute; left: 0; bottom: 0"><path d="M0 40 Q90 0 180 26 T358 18 V90 H0 Z" fill="#7CC957"></path><path d="M0 62 Q120 34 220 54 T358 50 V90 H0 Z" fill="#4FA83A"></path><circle cx="34" cy="72" r="9" fill="#2E8B2E"></circle><path d="M30 72 l3 3 6-6" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="324" cy="70" r="9" fill="#2E8B2E"></circle><path d="M320 70 l3 3 6-6" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><sc-for list="{{p.confetti}}" as="c" hint-placeholder-count="12"><span class="cf" style="left: {{c.left}}; width: {{c.w}}; height: {{c.h}}; background: {{c.color}}; border-radius: 2px; animation-delay: {{c.delay}}; animation-duration: {{c.dur}}"></span></sc-for></div>
+<div style="position: absolute; left: 0; right: 0; top: 12px; display: flex; flex-direction: column; align-items: center; gap: 4px">
+<span style="font-family: Fredoka, sans-serif; font-size: 25px; font-weight: 700; color: #FFFFFF; text-shadow: 0 2px 0 #1D4F86, 2px 0 0 #1D4F86, -2px 0 0 #1D4F86, 0 -2px 0 #1D4F86, 0 4px 0 #1D4F86">{{p.title}}</span>
+<span style="width: 170px; height: 5px; border-radius: 3px; background: #FFD23F"></span>
+</div>
+
+<sc-for list="{{p.runners3}}" as="r" hint-placeholder-count="3">
+<button onClick="{{r.tap}}" aria-label="Runner-up {{r.name}}, {{r.days}}, {{r.toGo}}" style="position: absolute; left: {{r.x}}; top: {{r.y}}; width: {{r.sizePx}}; padding: 0; border: 0; background: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px">
+<span class="sway" style="display: block; width: {{r.sizePx}}; height: {{r.sizePx}}; border-radius: 50%; border: 3px solid #FFFFFF; box-sizing: border-box; overflow: hidden; filter: saturate(.85); animation-delay: {{r.swayDelay}}"><svg class="av" width="100%" height="100%" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="{{r.bg}}"></rect><path d="M14 104 C16 76 32 66 50 66 C68 66 84 76 86 104 Z" fill="{{r.uniform}}"></path><path d="M43 66 L50 80 L57 66 Z" fill="#FFFFFF"></path><circle cx="50" cy="44" r="19" fill="{{r.skin}}"></circle><path d="M30 44 C28 24 44 19 52 21 C65 22 72 31 70 44 C65 35 56 31 46 32 C39 33 33 38 30 44 Z" fill="{{r.hair}}"></path></svg></span>
+<span style="padding: 2px 8px; border-radius: 10px; background: #FFFFFF; color: #C24400; font-size: 11px; font-weight: 800; white-space: nowrap; box-shadow: 0 2px 0 rgba(29, 79, 134, 0.35)">{{r.days}}</span>
+<sc-if value="{{r.selected}}" hint-placeholder-val="{{ false }}">
+<span class="bubble" style="position: absolute; bottom: 100%; margin-bottom: 4px; padding: 5px 9px; border-radius: 10px; background: #231F20; color: #FFFFFF; font-size: 11px; font-weight: 700; white-space: nowrap">{{r.name}} · {{r.toGo}}!</span>
+</sc-if>
+</button>
+</sc-for>
+
+<sc-if value="{{p.flipA}}" hint-placeholder-val="{{ true }}">
+<div class="enter" style="position: absolute; left: 117px; top: 104px; width: 124px; height: 124px">
+<div style="width: 124px; height: 124px; border-radius: 50%; padding: 6px; box-sizing: border-box; background: #FFD23F; box-shadow: 0 6px 0 #C9971C"><div style="width: 100%; height: 100%; border-radius: 50%; overflow: hidden; border: 3px solid #FFFFFF; box-sizing: border-box"><svg class="av" width="100%" height="100%" viewBox="0 0 100 100" role="img" aria-label="{{p.w.name}}"><rect width="100" height="100" fill="{{p.w.bg}}"></rect><path d="M14 104 C16 76 32 66 50 66 C68 66 84 76 86 104 Z" fill="{{p.w.uniform}}"></path><path d="M43 66 L50 80 L57 66 Z" fill="#FFFFFF"></path><circle cx="50" cy="44" r="19" fill="{{p.w.skin}}"></circle><path d="M30 44 C28 24 44 19 52 21 C65 22 72 31 70 44 C65 35 56 31 46 32 C39 33 33 38 30 44 Z" fill="{{p.w.hair}}"></path></svg></div></div>
+<div style="position: absolute; left: -12px; top: -8px; width: 44px; height: 44px"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 2 L27.5 15 L41.5 16 L30.8 25 L34 39 L22 31.5 L10 39 L13.2 25 L2.5 16 L16.5 15 Z" fill="#FFD23F" stroke="#C9971C" stroke-width="2" stroke-linejoin="round"></path><text x="22" y="27" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="{{p.starSize}}" fill="#5A3D00">{{p.star}}</text></svg></div>
+<div class="bob" style="position: absolute; right: -24px; bottom: -14px">
+<sc-if value="{{p.is100}}" hint-placeholder-val="{{ true }}"><img src="assets/95e1c57dd230db78c09c66e2105fcf8b.png" alt="" style="width: 54px; height: 55px"></sc-if>
+<sc-if value="{{p.is200}}" hint-placeholder-val="{{ false }}"><img src="assets/206580cd9b7bdf67a0f4857dd4e6ff7b.png" alt="" style="width: 56px; height: 57px"></sc-if>
+<sc-if value="{{p.isYear}}" hint-placeholder-val="{{ false }}"><img src="assets/2b83505d0d1418cc18d66cd32897702a.png" alt="" style="width: 66px; height: 64px"></sc-if>
+</div>
+</div>
+<div class="ribbon" style="position: absolute; left: 0; right: 0; top: 240px; display: flex; justify-content: center"><span style="padding: 6px 14px; border-radius: 16px; background: #FFFFFF; font-size: 14px; font-weight: 800; box-shadow: 0 3px 0 #2E8B2E; white-space: nowrap">{{p.w.name}} <span style="color: {{p.ink}}">· {{p.badge}}</span></span></div>
+</sc-if>
+<sc-if value="{{p.flipB}}" hint-placeholder-val="{{ false }}">
+<div class="enter" style="position: absolute; left: 117px; top: 104px; width: 124px; height: 124px">
+<div style="width: 124px; height: 124px; border-radius: 50%; padding: 6px; box-sizing: border-box; background: #FFD23F; box-shadow: 0 6px 0 #C9971C"><div style="width: 100%; height: 100%; border-radius: 50%; overflow: hidden; border: 3px solid #FFFFFF; box-sizing: border-box"><svg class="av" width="100%" height="100%" viewBox="0 0 100 100" role="img" aria-label="{{p.w.name}}"><rect width="100" height="100" fill="{{p.w.bg}}"></rect><path d="M14 104 C16 76 32 66 50 66 C68 66 84 76 86 104 Z" fill="{{p.w.uniform}}"></path><path d="M43 66 L50 80 L57 66 Z" fill="#FFFFFF"></path><circle cx="50" cy="44" r="19" fill="{{p.w.skin}}"></circle><path d="M30 44 C28 24 44 19 52 21 C65 22 72 31 70 44 C65 35 56 31 46 32 C39 33 33 38 30 44 Z" fill="{{p.w.hair}}"></path></svg></div></div>
+<div style="position: absolute; left: -12px; top: -8px; width: 44px; height: 44px"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 2 L27.5 15 L41.5 16 L30.8 25 L34 39 L22 31.5 L10 39 L13.2 25 L2.5 16 L16.5 15 Z" fill="#FFD23F" stroke="#C9971C" stroke-width="2" stroke-linejoin="round"></path><text x="22" y="27" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="{{p.starSize}}" fill="#5A3D00">{{p.star}}</text></svg></div>
+<div class="bob" style="position: absolute; right: -24px; bottom: -14px">
+<sc-if value="{{p.is100}}" hint-placeholder-val="{{ true }}"><img src="assets/95e1c57dd230db78c09c66e2105fcf8b.png" alt="" style="width: 54px; height: 55px"></sc-if>
+<sc-if value="{{p.is200}}" hint-placeholder-val="{{ false }}"><img src="assets/206580cd9b7bdf67a0f4857dd4e6ff7b.png" alt="" style="width: 56px; height: 57px"></sc-if>
+<sc-if value="{{p.isYear}}" hint-placeholder-val="{{ false }}"><img src="assets/2b83505d0d1418cc18d66cd32897702a.png" alt="" style="width: 66px; height: 64px"></sc-if>
+</div>
+</div>
+<div class="ribbon" style="position: absolute; left: 0; right: 0; top: 240px; display: flex; justify-content: center"><span style="padding: 6px 14px; border-radius: 16px; background: #FFFFFF; font-size: 14px; font-weight: 800; box-shadow: 0 3px 0 #2E8B2E; white-space: nowrap">{{p.w.name}} <span style="color: {{p.ink}}">· {{p.badge}}</span></span></div>
+</sc-if>
+</div>
+
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<button onClick="{{p.prev}}" aria-label="Previous student" style="width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid #E4E1E1; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#231F20" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+<span style="font-size: 12px; font-weight: 700; color: #555A68">{{p.position}}</span>
+<div style="display: flex; gap: 4px"><sc-for list="{{p.dots}}" as="d" hint-placeholder-count="4"><span style="width: {{d.w}}; height: 6px; border-radius: 3px; background: {{d.color}}"></span></sc-for></div>
+</div>
+<button onClick="{{p.next}}" aria-label="Next student" style="width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid #E4E1E1; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#231F20" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+</div>
+
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{p.shown}}" as="w" hint-placeholder-count="3">
+<button onClick="{{w.pick}}" aria-pressed="{{w.pressed}}" style="display: flex; align-items: center; gap: 12px; padding: 8px; margin: 0 -8px; border: 0; border-radius: 12px; background: {{w.rowBg}}; text-align: left; cursor: pointer; color: #231F20; font-family: inherit">
+<span style="width: 38px; height: 38px; flex-shrink: 0; border-radius: 50%; overflow: hidden; border: 2px solid {{w.ring}}; box-sizing: border-box"><svg class="av" width="100%" height="100%" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="{{w.bg}}"></rect><path d="M14 104 C16 76 32 66 50 66 C68 66 84 76 86 104 Z" fill="{{w.uniform}}"></path><circle cx="50" cy="44" r="19" fill="{{w.skin}}"></circle><path d="M30 44 C28 24 44 19 52 21 C65 22 72 31 70 44 C65 35 56 31 46 32 C39 33 33 38 30 44 Z" fill="{{w.hair}}"></path></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">{{w.name}}</span><span style="font-size: 12px; color: #8A8E97">{{w.cls}}</span></span>
+<span style="flex-shrink: 0; padding: 5px 10px; border-radius: 12px; background: {{p.chipBg}}; color: {{p.ink}}; font-size: 12px; font-weight: 800">{{p.badge}}</span>
+</button>
+</sc-for>
+<sc-if value="{{p.expanded}}" hint-placeholder-val="{{ false }}">
+<div class="open" style="display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 0 4px">
+<sc-for list="{{p.rest}}" as="w" hint-placeholder-count="6">
+<button onClick="{{w.pick}}" style="display: flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 10px 4px 4px; border: 1.5px solid {{w.ring}}; border-radius: 16px; background: #F5F3F1; font-size: 12px; font-weight: 600; color: #231F20; cursor: pointer"><span style="width: 22px; height: 22px; border-radius: 50%; background: {{w.bg}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700">{{w.initials}}</span>{{w.name}} · {{w.cls}}</button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{p.hasMore}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{p.toggle}}" aria-expanded="{{p.ariaExpanded}}" style="align-self: flex-start; min-height: 40px; padding: 0 4px; border: 0; background: none; color: {{p.ink}}; font-size: 14px; font-weight: 700; cursor: pointer">{{p.moreLabel}}</button>
+</sc-if>
+</div>
+
+<div style="border-radius: 14px; background: #FAF7F4; border: 1px dashed #E3D9CF; padding: 12px; display: flex; flex-direction: column; gap: 10px">
+<span style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800"><svg width="16" height="16" viewBox="0 0 24 24" fill="#E65100" aria-hidden="true"><path d="M12 2c1 3.5 5 5.5 5 11a5 5 0 0 1-10 0c0-2.2 1-3.8 2-5 .3 1.6 1 2.6 2 3 0-3 0-6 1-9z"></path></svg>Almost there · runners-up</span>
+<sc-for list="{{p.runners3}}" as="r" hint-placeholder-count="3">
+<button onClick="{{r.tap}}" style="display: flex; align-items: center; gap: 10px; padding: 4px; margin: -4px; border: 0; border-radius: 10px; background: {{r.rowBg}}; text-align: left; cursor: pointer; color: #231F20; font-family: inherit">
+<span style="width: 30px; height: 30px; flex-shrink: 0; border-radius: 50%; overflow: hidden"><svg class="av" width="100%" height="100%" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="{{r.bg}}"></rect><path d="M14 104 C16 76 32 66 50 66 C68 66 84 76 86 104 Z" fill="{{r.uniform}}"></path><circle cx="50" cy="44" r="19" fill="{{r.skin}}"></circle><path d="M30 44 C28 24 44 19 52 21 C65 22 72 31 70 44 C65 35 56 31 46 32 C39 33 33 38 30 44 Z" fill="{{r.hair}}"></path></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="display: flex; justify-content: space-between; gap: 8px; font-size: 13px"><span style="font-weight: 600">{{r.name}} <span style="font-weight: 400; color: #8A8E97">· {{r.cls}}</span></span><span style="flex-shrink: 0; font-weight: 800; color: #C24400">{{r.days}}</span></span>
+<span style="position: relative; display: block; height: 5px; border-radius: 3px; background: #ECE4DC; overflow: hidden"><span class="grow" style="position: absolute; left: 0; top: 0; bottom: 0; width: {{r.pct}}; border-radius: 3px; background: #E65100"></span></span>
+</span>
+<span style="flex-shrink: 0; padding: 3px 8px; border-radius: 10px; background: #FFE9D6; color: #8A3B00; font-size: 11px; font-weight: 800">{{r.toGo}}</span>
+</button>
+</sc-for>
+</div>
+
+<div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #F3F1F1; padding-top: 4px">
+<button onClick="{{p.clap}}" aria-pressed="{{p.clapPressed}}" style="min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border: 0; border-radius: 22px; background: {{p.clapBg}}; color: {{p.clapInk}}; font-size: 14px; font-weight: 700; cursor: pointer"><svg class="{{p.clapAnim}}" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{p.clapInk}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V7.5a1.5 1.5 0 0 1 3 0V12"></path><path d="M11 11V5.5a1.5 1.5 0 0 1 3 0V11"></path><path d="M14 11V7.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.5a6 6 0 0 1-5-2.7L3.3 15a1.5 1.5 0 0 1 2.4-1.8L8 15"></path></svg>{{p.clapText}}</button>
+<span style="font-size: 12px; color: #8A8E97">{{p.claps}} cheers</span>
+</div>
+</article>
+</sc-for>
+</div>
+</template>
+<script type="text/x-dc" id="logic" data-props='{"$preview":{"width":390,"height":3032}}'>
+class Component extends DCLogic {
+componentDidMount() {
+if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+this.timer = setInterval(() => {
+const st = this.state || {};
+if (st.paused) return;
+const idx = { ...(st.idx || {}) };
+const flip = { ...(st.flip || {}) };
+this.counts.forEach((n, k) => { idx[k] = ((idx[k] || 0) + 1) % n; flip[k] = !flip[k]; });
+this.setState({ idx, flip });
+}, 3800);
+}
+componentWillUnmount() {
+clearInterval(this.timer);
+}
+renderVals() {
+const st = Object.assign({ open: {}, clapped: {}, idx: {}, flip: {}, run: {}, paused: false }, this.state || {});
+const bgs = ['#FFB4A2', '#A0D2EB', '#C5B4E3', '#B8E0B0', '#FFD6A5', '#F4B6C2', '#9AD5CA', '#FCE38A'];
+const skins = ['#F1C9A5', '#C68E62', '#8D5A3B', '#E8B48A', '#A86F4C'];
+const hairs = ['#2B1A10', '#4A2C17', '#1C1C1C', '#7A4A20', '#3B2412'];
+const uniforms = ['#1F4E9A', '#BB2139', '#2E6B3A', '#3D3A7A'];
+const look = (i) => ({ bg: bgs[i % bgs.length], skin: skins[(i * 3) % skins.length], hair: hairs[(i * 2) % hairs.length], uniform: uniforms[i % uniforms.length] });
+const person = (name, cls, i) => ({ name, cls, initials: name.split(' ').map((x) => x[0]).join(''), ...look(i) });
+const raw = [
+{
+key: '100', is100: true, star: '100', starSize: 11, date: '10 Dec 2026, 9:00 AM', title: '100-Day Streak Club', badge: '100 days',
+intro: 'A big shout-out to our newest 100-Day Streak Club members! They came to school 100 days in a row and unlocked a surprise gift.',
+ink: '#5E2391', chipBg: '#F3EAFB', btn: '#7B2FBE', baseClaps: 48,
+winners: [['Aarav Mehta', 'Grade 6 · Sec B'], ['Diya Nair', 'Grade 7 · Sec A'], ['Kabir Rao', 'Grade 5 · Sec C'], ['Ishita Ghosh', 'Grade 8 · Sec D'], ['Vivaan Jain', 'Grade 6 · Sec A'], ['Anaya Pillai', 'Grade 7 · Sec C'], ['Reyansh Bose', 'Grade 5 · Sec A'], ['Myra Kapoor', 'Grade 8 · Sec B'], ['Arnav Das', 'Grade 6 · Sec D'], ['Sara Thomas', 'Grade 7 · Sec B'], ['Advik Menon', 'Grade 5 · Sec B'], ['Kiara Sen', 'Grade 8 · Sec A']],
+runners: [['Riya Shah', '6C', 99, 100, '99 days', '1 day to go'], ['Kabir Sethi', '7D', 98, 100, '98 days', '2 days to go'], ['Meera Iyer', '5A', 97, 100, '97 days', '3 days to go']]
+},
+{
+key: '200', is200: true, star: '200', starSize: 11, date: '10 Dec 2026, 9:05 AM', title: '200-Day Streak Club', badge: '200 days',
+intro: 'Two hundred days without missing school! Congratulations to these students on reaching the 200-day milestone. A bigger surprise is on its way.',
+ink: '#8A3F08', chipBg: '#FDEBDA', btn: '#A84F0C', baseClaps: 31,
+winners: [['Rohan Deshmukh', 'Grade 8 · Sec C'], ['Aditi Kulkarni', 'Grade 7 · Sec B'], ['Siddharth Joshi', 'Grade 6 · Sec A'], ['Tara Bhat', 'Grade 8 · Sec A']],
+runners: [['Neel Chawla', '7A', 199, 200, '199 days', '1 day to go'], ['Pooja Rane', '6B', 198, 200, '198 days', '2 days to go']]
+},
+{
+key: 'year', isYear: true, star: '1st', starSize: 12, date: '[Last day of term], 9:00 AM', title: 'Perfect Attendance Year', badge: 'Every day',
+intro: 'They did not miss a single day all year. Please join us in celebrating our Perfect Attendance stars, winners of the grand prize!',
+ink: '#7A5500', chipBg: '#FDF1CC', btn: '#8A6400', baseClaps: 86,
+winners: [['Ananya Iyer', 'Grade 7 · Sec A'], ['Vihaan Rao', 'Grade 6 · Sec C']],
+runners: [['Saanvi Naik', '8B', 219, 220, '219 of 220', 'Missed 1 day'], ['Arjun Menon', '5D', 218, 220, '218 of 220', 'Missed 2 days']]
+}
+];
+this.counts = raw.map((p) => p.winners.length);
+const spots = [{ x: 14, y: 118, size: 78 }, { x: 266, y: 118, size: 78 }, { x: 146, y: 62, size: 60 }];
+const confCols = ['#FFD23F', '#FFFFFF', '#FF8FA3', '#7CC957'];
+const posts = raw.map((p, pi) => {
+const k = pi;
+const winners = p.winners.map((w, i) => person(w[0], w[1], i + pi * 5));
+const n = winners.length;
+const cur = (st.idx[k] || 0) % n;
+const flip = !!st.flip[k];
+const select = (i) => this.setState({ paused: true, idx: { ...st.idx, [k]: i }, flip: { ...st.flip, [k]: !flip } });
+const isOpen = !!st.open[p.key];
+const clapped = !!st.clapped[p.key];
+const runSel = st.run[k];
+const decorate = (w, i) => ({ ...w, pick: () => select(i), pressed: i === cur ? 'true' : 'false', rowBg: i === cur ? p.chipBg : 'transparent', ring: i === cur ? p.btn : 'transparent' });
+const runners3 = p.runners.slice(0, 3).map((r, i) => {
+const s = spots[i];
+return {
+...person(r[0], r[1], i + 9 + pi * 3),
+days: r[4], toGo: r[5], pct: Math.round(r[2] / r[3] * 100) + '%',
+x: s.x + 'px', y: s.y + 'px', sizePx: s.size + 'px', swayDelay: (i * 0.7) + 's',
+selected: runSel === i,
+rowBg: runSel === i ? '#FFE9D6' : 'transparent',
+tap: () => this.setState({ paused: true, run: { ...st.run, [k]: runSel === i ? -1 : i } })
+};
+});
+return {
+...p,
+is100: !!p.is100, is200: !!p.is200, isYear: !!p.isYear,
+w: winners[cur],
+flipA: !flip,
+flipB: flip,
+position: (cur + 1) + ' of ' + n + (n === 1 ? ' star' : ' stars'),
+dots: winners.map((_, i) => ({ w: i === cur ? '16px' : '6px', color: i === cur ? p.btn : '#D9D4CF' })),
+prev: () => select((cur - 1 + n) % n),
+next: () => select((cur + 1) % n),
+shown: winners.slice(0, 3).map((w, i) => decorate(w, i)),
+rest: winners.slice(3).map((w, i) => decorate(w, i + 3)),
+hasMore: n > 3,
+expanded: isOpen,
+ariaExpanded: isOpen ? 'true' : 'false',
+moreLabel: isOpen ? 'Show less' : 'Show all ' + n + ' students',
+toggle: () => this.setState({ open: { ...st.open, [p.key]: !isOpen } }),
+runners3,
+confetti: Array.from({ length: 12 }, (_, i) => ({ left: ((i * 29 + pi * 11 + 4) % 100) + '%', w: (6 + (i % 3)) + 'px', h: (9 + (i % 3) * 2) + 'px', color: confCols[i % 4], delay: ((i * 0.47) % 3).toFixed(2) + 's', dur: (3 + (i % 4) * 0.6).toFixed(2) + 's' })),
+claps: p.baseClaps + (clapped ? 1 : 0),
+clapPressed: clapped ? 'true' : 'false',
+clapText: clapped ? 'Cheered!' : 'Cheer them on',
+clapBg: clapped ? p.btn : '#F3F1F1',
+clapInk: clapped ? '#FFFFFF' : '#3D3A3B',
+clapAnim: clapped ? 'clap' : '',
+clap: () => this.setState({ clapped: { ...st.clapped, [p.key]: !clapped } })
+};
+});
+return { posts };
+}
+}
+</script>
+<script src="dc-lite.js"></script>
+</body>
+</html>

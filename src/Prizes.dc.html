@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Attendance rewards</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Fredoka:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#BB2139}a:hover{color:#8E1A2D}
+button{font-family:inherit}
+.cf{position:absolute;top:-20px}
+@media (prefers-reduced-motion: no-preference){
+.wobble{transform-origin:50% 100%;animation:wobble 2.2s ease-in-out .6s infinite}
+.popin{animation:popin .7s cubic-bezier(.3,1.6,.5,1) both}.popin2{animation:popin .7s cubic-bezier(.3,1.6,.5,1) .25s both}
+.fadeup{animation:fadeup .5s ease-out .5s both}
+.glow{animation:glow 2.4s ease-in-out infinite}
+.cf{animation:fall linear infinite}
+.tw{transform-box:fill-box;transform-origin:center;animation:tw 2s ease-in-out infinite}
+.slide{animation:slide .35s cubic-bezier(.2,.8,.2,1) both}
+}
+@keyframes wobble{0%,55%,100%{transform:rotate(0)}62%{transform:rotate(-10deg)}69%{transform:rotate(9deg)}76%{transform:rotate(-6deg)}83%{transform:rotate(3deg)}90%{transform:rotate(0)}}
+@keyframes popin{from{opacity:0;transform:scale(.3) rotate(-8deg)}}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px)}}
+@keyframes glow{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes fall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(860px) rotate(540deg)}}
+@keyframes tw{0%,100%{opacity:.2;transform:scale(.5)}50%{opacity:1;transform:scale(1)}}
+@keyframes slide{from{opacity:0;transform:translateX(24px)}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #FFFFFF; font-family: Inter, sans-serif; color: #231F20">
+
+<sc-if value="{{onList}}" hint-placeholder-val="{{ true }}">
+<div style="height: 100%; display: flex; flex-direction: column; background: #FAF7F4">
+<div style="height: 56px; flex-shrink: 0; display: flex; align-items: center; padding: 0 4px; background: #FFFFFF; border-bottom: 1px solid #EEE9E4">
+<a href="Leaderboard.dc.html" aria-label="Back to leaderboard" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path></svg></a>
+<span style="flex: 1; text-align: center; font-size: 17px; font-weight: 700; margin-right: 48px">Attendance Rewards</span>
+</div>
+<div style="flex: 1; overflow-y: auto; padding: 14px 14px 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="border-radius: 18px; padding: 16px; background: #231F20; color: #FFFFFF; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span style="display: flex; align-items: center; gap: 8px; font-family: Fredoka, sans-serif; font-size: 26px; font-weight: 700"><svg width="22" height="22" viewBox="0 0 24 24" fill="#FF8A3D" aria-hidden="true"><path d="M12 2c1 3.5 5 5.5 5 11a5 5 0 0 1-10 0c0-2.2 1-3.8 2-5 .3 1.6 1 2.6 2 3 0-3 0-6 1-9z"></path></svg>Day {{streak}} streak</span>
+<span style="font-size: 12px; font-weight: 600; color: #D8D2CC">{{unlockedCount}} of 3 unlocked</span>
+</div>
+<div style="position: relative; height: 8px; border-radius: 4px; background: #4A4244; overflow: hidden"><div style="position: absolute; left: 0; top: 0; bottom: 0; width: {{pct}}; border-radius: 4px; background: #FF8A3D"></div></div>
+<span style="font-size: 13px; color: #EDE7E1">{{nextLine}}</span>
+</div>
+<span style="margin-top: 4px; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #6B6F78">Your prizes</span>
+
+<button onClick="{{open0}}" aria-label="100-day streak prizes: Gourmet Snack or Chocolate Box. {{t0.status}}" style="display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 18px; border: {{t0.border}}; background: {{t0.cardBg}}; text-align: left; cursor: pointer; color: #231F20">
+<div style="width: 100%; display: flex; align-items: center; gap: 10px">
+<img src="/_blob/95e1c57dd230db78c09c66e2105fcf8b" alt="" style="width: 28px; height: 29px; filter: {{t0.filter}}; opacity: {{t0.opacity}}">
+<span style="flex: 1; font-size: 12px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: #5E2391">100-day streak</span>
+<span style="padding: 3px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; background: {{t0.chipBg}}; color: {{t0.chipInk}}">{{t0.status}}</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A8E97" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg>
+</div>
+<div style="width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 6px; filter: {{t0.filter}}; opacity: {{t0.opacity}}">
+<div style="border-radius: 14px; background: #F6EEFC; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 6px">
+<svg width="60" height="60" viewBox="0 0 120 120" aria-hidden="true"><path d="M30 52 Q60 8 90 52" fill="none" stroke="#9A5B24" stroke-width="6" stroke-linecap="round"></path><circle cx="44" cy="50" r="12" fill="#D9A066"></circle><circle cx="44" cy="50" r="3" fill="#7A4A1F"></circle><rect x="56" y="30" width="14" height="26" rx="4" fill="#2E8B57"></rect><circle cx="78" cy="48" r="11" fill="#E8485E"></circle><path d="M16 58 H104 L94 104 H26 Z" fill="#C98B4A"></path><path d="M22 72 H98 M24 86 H96" stroke="#9A5B24" stroke-width="3"></path></svg>
+<span style="font-size: 13px; font-weight: 700; text-align: center">Gourmet Snack</span>
+</div>
+<span style="font-size: 12px; font-weight: 800; color: #8A8E97">or</span>
+<div style="border-radius: 14px; background: #F6EEFC; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 6px">
+<svg width="60" height="60" viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="30" width="92" height="70" rx="10" fill="#5A2E14"></rect><rect x="22" y="38" width="76" height="54" rx="6" fill="#7A4220"></rect><circle cx="38" cy="54" r="8" fill="#3B1A08"></circle><circle cx="60" cy="54" r="8" fill="#D9A066"></circle><circle cx="82" cy="54" r="8" fill="#3B1A08"></circle><circle cx="38" cy="76" r="8" fill="#D9A066"></circle><circle cx="60" cy="76" r="8" fill="#3B1A08"></circle><circle cx="82" cy="76" r="8" fill="#F2D3A0"></circle><path d="M60 30 C48 12 34 20 44 30 Z M60 30 C72 12 86 20 76 30 Z" fill="#E8485E"></path></svg>
+<span style="font-size: 13px; font-weight: 700; text-align: center">Chocolate Box</span>
+</div>
+</div>
+<span style="font-size: 12px; color: #6B6F78">Pick one when you unwrap it</span>
+</button>
+
+<button onClick="{{open1}}" aria-label="200-day streak prize: Desk and Bedside Clock. {{t1.status}}" style="display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 18px; border: {{t1.border}}; background: {{t1.cardBg}}; text-align: left; cursor: pointer; color: #231F20">
+<div style="width: 100%; display: flex; align-items: center; gap: 10px">
+<img src="/_blob/206580cd9b7bdf67a0f4857dd4e6ff7b" alt="" style="width: 28px; height: 29px; filter: {{t1.filter}}; opacity: {{t1.opacity}}">
+<span style="flex: 1; font-size: 12px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: #8A3F08">200-day streak</span>
+<span style="padding: 3px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; background: {{t1.chipBg}}; color: {{t1.chipInk}}">{{t1.status}}</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A8E97" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg>
+</div>
+<div style="width: 100%; box-sizing: border-box; border-radius: 14px; background: #FDF1E6; padding: 10px 12px; display: flex; align-items: center; gap: 14px; filter: {{t1.filter}}; opacity: {{t1.opacity}}">
+<svg width="64" height="64" viewBox="0 0 120 120" aria-hidden="true"><circle cx="34" cy="24" r="12" fill="#A84F0C"></circle><circle cx="86" cy="24" r="12" fill="#A84F0C"></circle><path d="M40 98 L30 112 M80 98 L90 112" stroke="#6B3508" stroke-width="6" stroke-linecap="round"></path><circle cx="60" cy="64" r="42" fill="#E8742A"></circle><circle cx="60" cy="64" r="33" fill="#FFFFFF"></circle><path d="M60 64 V42 M60 64 L74 72" stroke="#231F20" stroke-width="5" stroke-linecap="round"></path><circle cx="60" cy="64" r="4" fill="#231F20"></circle></svg>
+<div style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px; font-weight: 800">Desk &amp; Bedside Clock</span><span style="font-size: 12px; color: #6B6F78">Wake up on time, every school day</span></div>
+</div>
+</button>
+
+<button onClick="{{open2}}" aria-label="Full academic year grand prize: 2-in-1 Clock and Study Lamp plus Customized Trophy. {{t2.status}}" style="display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 18px; border: {{t2.border}}; background: {{t2.cardBg}}; text-align: left; cursor: pointer; color: #231F20">
+<div style="width: 100%; display: flex; align-items: center; gap: 10px">
+<img src="/_blob/2b83505d0d1418cc18d66cd32897702a" alt="" style="width: 32px; height: 31px; filter: {{t2.filter}}; opacity: {{t2.opacity}}">
+<span style="flex: 1; font-size: 12px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: #7A5500">Full year</span>
+<span style="padding: 3px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; background: {{t2.chipBg}}; color: {{t2.chipInk}}">{{t2.status}}</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A8E97" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg>
+</div>
+<div style="width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 6px; filter: {{t2.filter}}; opacity: {{t2.opacity}}">
+<div style="border-radius: 14px; background: #FFF6DC; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 6px">
+<svg width="52" height="62" viewBox="0 0 100 120" aria-hidden="true"><path d="M30 26 L70 18 L82 44 L40 52 Z" fill="#2D3082"></path><ellipse cx="62" cy="50" rx="18" ry="5" fill="#FFE9A8"></ellipse><path d="M46 44 L28 86" stroke="#4A4D80" stroke-width="6" stroke-linecap="round"></path><rect x="10" y="86" width="80" height="24" rx="8" fill="#2D3082"></rect><rect x="38" y="91" width="44" height="14" rx="4" fill="#12133F"></rect><text x="60" y="102" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="10" fill="#6EE7F9">07:00</text></svg>
+<span style="font-size: 13px; font-weight: 700; text-align: center; line-height: 1.25">2-in-1 Clock &amp; Study Lamp</span>
+</div>
+<span style="font-size: 15px; font-weight: 800; color: #8A8E97">+</span>
+<div style="border-radius: 14px; background: #FFF6DC; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 6px">
+<svg width="52" height="62" viewBox="0 0 90 120" aria-hidden="true"><path d="M20 10 H70 V44 A25 25 0 0 1 20 44 Z" fill="#E8B12E"></path><path d="M20 18 H8 A12 12 0 0 0 20 42 M70 18 H82 A12 12 0 0 1 70 42" fill="none" stroke="#C9971C" stroke-width="5"></path><path d="M45 20 L48.5 29 L58 29 L50.5 35 L53 44 L45 38.5 L37 44 L39.5 35 L32 29 L41.5 29 Z" fill="#FFF4C7"></path><rect x="39" y="68" width="12" height="16" fill="#C9971C"></rect><rect x="22" y="84" width="46" height="28" rx="4" fill="#5A2E14"></rect><rect x="28" y="91" width="34" height="13" rx="2" fill="#F0C14B"></rect></svg>
+<span style="font-size: 13px; font-weight: 700; text-align: center; line-height: 1.25">Customized Trophy</span>
+</div>
+</div>
+<span style="font-size: 12px; color: #6B6F78">You get both, with your name on the trophy</span>
+</button>
+
+<p style="margin: 4px 2px 0; font-size: 12px; line-height: 1.5; color: #6B6F78">[How and when prizes are handed over]</p>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{onDetail}}" hint-placeholder-val="{{ false }}">
+<div class="slide" style="height: 100%; display: flex; flex-direction: column; background: {{d.bg}}; position: relative">
+<sc-if value="{{showConfetti}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; overflow: hidden"><sc-for list="{{confetti}}" as="c" hint-placeholder-count="20"><span class="cf" style="left: {{c.left}}; width: {{c.w}}; height: {{c.h}}; background: {{c.color}}; border-radius: {{c.radius}}; animation-delay: {{c.delay}}; animation-duration: {{c.dur}}"></span></sc-for></div>
+</sc-if>
+<div style="height: 56px; flex-shrink: 0; display: flex; align-items: center; padding: 0 4px; position: relative">
+<button onClick="{{back}}" aria-label="Back to rewards" style="width: 48px; height: 48px; border: 0; background: none; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path></svg></button>
+<span style="flex: 1; text-align: center; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: {{d.ink}}; margin-right: 48px">{{d.milestone}}</span>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; padding: 8px 24px 28px; gap: 16px; position: relative">
+
+<sc-if value="{{isLocked}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%">
+<div style="width: 220px; height: 220px; border-radius: 50%; background: #EEEAE6; display: flex; align-items: center; justify-content: center; position: relative">
+<sc-if value="{{d.is0}}" hint-placeholder-val="{{ false }}"><img src="/_blob/95e1c57dd230db78c09c66e2105fcf8b" alt="Locked gift" style="width: 130px; height: 133px; filter: grayscale(1); opacity: .5"></sc-if>
+<sc-if value="{{d.is1}}" hint-placeholder-val="{{ true }}"><img src="/_blob/206580cd9b7bdf67a0f4857dd4e6ff7b" alt="Locked gift" style="width: 130px; height: 133px; filter: grayscale(1); opacity: .5"></sc-if>
+<sc-if value="{{d.is2}}" hint-placeholder-val="{{ false }}"><img src="/_blob/2b83505d0d1418cc18d66cd32897702a" alt="Locked gift" style="width: 160px; height: 155px; filter: grayscale(1); opacity: .5"></sc-if>
+<span style="position: absolute; right: 26px; top: 26px; width: 44px; height: 44px; border-radius: 50%; background: #6B6F78; display: flex; align-items: center; justify-content: center; border: 4px solid #FFFFFF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></span>
+</div>
+<span style="font-family: Fredoka, sans-serif; font-size: 28px; font-weight: 700; text-align: center">Still wrapped!</span>
+<span style="font-size: 15px; line-height: 1.5; color: #555A68; text-align: center">Keep your streak going for <b style="color: #231F20">{{d.toGo}} more days</b> to unwrap this prize.</span>
+<div style="width: 100%; display: flex; flex-direction: column; gap: 6px"><div style="position: relative; height: 10px; border-radius: 5px; background: #E7E2DD; overflow: hidden"><div style="position: absolute; left: 0; top: 0; bottom: 0; width: {{d.pct}}; background: {{d.accent}}; border-radius: 5px"></div></div><div style="display: flex; justify-content: space-between; font-size: 12px; color: #6B6F78"><span>Day {{streak}}</span><span>Day {{d.at}}</span></div></div>
+<div style="width: 100%; box-sizing: border-box; border-radius: 14px; border: 1.5px dashed #D6CFC8; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; background: #FFFFFF"><span style="font-size: 11px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: #6B6F78">What's inside</span><span style="font-size: 15px; font-weight: 700">{{d.prize}}</span></div>
+</div>
+</sc-if>
+
+<sc-if value="{{showGift}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 18px; width: 100%; margin-top: 30px">
+<span style="font-family: Fredoka, sans-serif; font-size: 30px; font-weight: 700; text-align: center; line-height: 1.15">You unlocked<br>a surprise!</span>
+<button onClick="{{tapGift}}" aria-label="Open the gift" style="width: 260px; height: 260px; border: 0; border-radius: 50%; background: {{d.circle}}; display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative">
+<span class="glow" style="position: absolute; inset: 18px; border-radius: 50%; background: #FFFFFF; opacity: .6"></span>
+<sc-if value="{{d.is0}}" hint-placeholder-val="{{ true }}"><img class="wobble" src="/_blob/95e1c57dd230db78c09c66e2105fcf8b" alt="" style="width: 150px; height: 154px; position: relative"></sc-if>
+<sc-if value="{{d.is1}}" hint-placeholder-val="{{ false }}"><img class="wobble" src="/_blob/206580cd9b7bdf67a0f4857dd4e6ff7b" alt="" style="width: 160px; height: 164px; position: relative"></sc-if>
+<sc-if value="{{d.is2}}" hint-placeholder-val="{{ false }}"><img class="wobble" src="/_blob/2b83505d0d1418cc18d66cd32897702a" alt="" style="width: 200px; height: 194px; position: relative"></sc-if>
+</button>
+<span style="display: flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 22px; background: #231F20; color: #FFFFFF; font-size: 15px; font-weight: 700"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V6a1.5 1.5 0 0 1 3 0v4"></path><path d="M12 10V4.5a1.5 1.5 0 0 1 3 0V10"></path><path d="M15 10V6.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.5 14a1.5 1.5 0 0 1 2.4-1.8L9 15"></path></svg>Tap the gift to open it</span>
+</div>
+</sc-if>
+
+<sc-if value="{{showPrize}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%">
+<div class="popin" style="width: 230px; height: 200px; border-radius: 28px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 10px 30px rgba(35, 31, 32, 0.12)">
+<sc-if value="{{d.is0}}" hint-placeholder-val="{{ true }}">
+<svg width="96" height="96" viewBox="0 0 120 120" role="img" aria-label="Gourmet snack basket"><path d="M30 52 Q60 8 90 52" fill="none" stroke="#9A5B24" stroke-width="6" stroke-linecap="round"></path><circle cx="44" cy="50" r="12" fill="#D9A066"></circle><circle cx="44" cy="50" r="3" fill="#7A4A1F"></circle><rect x="56" y="30" width="14" height="26" rx="4" fill="#2E8B57"></rect><circle cx="78" cy="48" r="11" fill="#E8485E"></circle><path d="M16 58 H104 L94 104 H26 Z" fill="#C98B4A"></path><path d="M22 72 H98 M24 86 H96" stroke="#9A5B24" stroke-width="3"></path></svg>
+<span style="font-size: 13px; font-weight: 800; color: #8A8E97">or</span>
+<svg width="96" height="96" viewBox="0 0 120 120" role="img" aria-label="Chocolate box"><rect x="14" y="30" width="92" height="70" rx="10" fill="#5A2E14"></rect><rect x="22" y="38" width="76" height="54" rx="6" fill="#7A4220"></rect><circle cx="38" cy="54" r="8" fill="#3B1A08"></circle><circle cx="60" cy="54" r="8" fill="#D9A066"></circle><circle cx="82" cy="54" r="8" fill="#3B1A08"></circle><circle cx="38" cy="76" r="8" fill="#D9A066"></circle><circle cx="60" cy="76" r="8" fill="#3B1A08"></circle><circle cx="82" cy="76" r="8" fill="#F2D3A0"></circle><path d="M60 30 C48 12 34 20 44 30 Z M60 30 C72 12 86 20 76 30 Z" fill="#E8485E"></path></svg>
+</sc-if>
+<sc-if value="{{d.is1}}" hint-placeholder-val="{{ false }}">
+<svg width="150" height="150" viewBox="0 0 120 120" role="img" aria-label="Desk and bedside alarm clock"><circle cx="34" cy="24" r="12" fill="#A84F0C"></circle><circle cx="86" cy="24" r="12" fill="#A84F0C"></circle><path d="M40 98 L30 112 M80 98 L90 112" stroke="#6B3508" stroke-width="6" stroke-linecap="round"></path><circle cx="60" cy="64" r="42" fill="#E8742A"></circle><circle cx="60" cy="64" r="33" fill="#FFFFFF"></circle><path d="M60 64 V42 M60 64 L74 72" stroke="#231F20" stroke-width="5" stroke-linecap="round"></path><circle cx="60" cy="64" r="4" fill="#231F20"></circle><path d="M60 35 v5 M60 88 v5 M31 64 h5 M84 64 h5" stroke="#8A8E97" stroke-width="3" stroke-linecap="round"></path></svg>
+</sc-if>
+<sc-if value="{{d.is2}}" hint-placeholder-val="{{ false }}">
+<svg width="104" height="120" viewBox="0 0 100 120" role="img" aria-label="2-in-1 clock and study lamp"><path d="M30 26 L70 18 L82 44 L40 52 Z" fill="#2D3082"></path><ellipse cx="62" cy="50" rx="18" ry="5" fill="#FFE9A8"></ellipse><path d="M46 44 L28 86" stroke="#4A4D80" stroke-width="6" stroke-linecap="round"></path><rect x="10" y="86" width="80" height="24" rx="8" fill="#2D3082"></rect><rect x="38" y="91" width="44" height="14" rx="4" fill="#12133F"></rect><text x="60" y="102" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="10" fill="#6EE7F9">07:00</text></svg>
+<span style="font-size: 18px; font-weight: 800; color: #8A8E97">+</span>
+<svg width="90" height="120" viewBox="0 0 90 120" role="img" aria-label="Customized trophy"><path d="M20 10 H70 V44 A25 25 0 0 1 20 44 Z" fill="#E8B12E"></path><path d="M20 18 H8 A12 12 0 0 0 20 42 M70 18 H82 A12 12 0 0 1 70 42" fill="none" stroke="#C9971C" stroke-width="5"></path><path d="M45 20 L48.5 29 L58 29 L50.5 35 L53 44 L45 38.5 L37 44 L39.5 35 L32 29 L41.5 29 Z" fill="#FFF4C7"></path><rect x="39" y="68" width="12" height="16" fill="#C9971C"></rect><rect x="22" y="84" width="46" height="28" rx="4" fill="#5A2E14"></rect><rect x="28" y="91" width="34" height="13" rx="2" fill="#F0C14B"></rect><text x="45" y="100.5" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="7" fill="#5A2E14">YOUR NAME</text></svg>
+</sc-if>
+</div>
+<div class="fadeup" style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: {{d.ink}}">You won</span>
+<span style="font-family: Fredoka, sans-serif; font-size: 26px; font-weight: 700; line-height: 1.15">{{d.prize}}</span>
+<span style="font-size: 14px; color: #555A68">{{d.sub}}</span>
+</div>
+
+<sc-if value="{{needChoice}}" hint-placeholder-val="{{ false }}">
+<div class="fadeup" role="radiogroup" aria-label="Pick your prize" style="width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<button role="radio" aria-checked="{{snackChecked}}" onClick="{{pickSnack}}" style="min-height: 56px; border-radius: 14px; border: {{snackBorder}}; background: #FFFFFF; font-size: 15px; font-weight: 700; color: #231F20; cursor: pointer">Gourmet Snack</button>
+<button role="radio" aria-checked="{{chocoChecked}}" onClick="{{pickChoco}}" style="min-height: 56px; border-radius: 14px; border: {{chocoBorder}}; background: #FFFFFF; font-size: 15px; font-weight: 700; color: #231F20; cursor: pointer">Chocolate Box</button>
+</div>
+</sc-if>
+
+<sc-if value="{{showClaim}}" hint-placeholder-val="{{ false }}">
+<button class="fadeup" onClick="{{claim}}" style="width: 100%; min-height: 52px; border: 0; border-radius: 16px; background: {{claimBg}}; color: #FFFFFF; font-size: 16px; font-weight: 800; cursor: pointer">{{claimLabel}}</button>
+</sc-if>
+
+<sc-if value="{{claimed}}" hint-placeholder-val="{{ false }}">
+<div class="popin2" style="width: 100%; box-sizing: border-box; border-radius: 16px; background: #E8F5E9; border: 1.5px solid #A5D6A7; padding: 14px; display: flex; align-items: center; gap: 12px">
+<span style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; background: #2E7D32; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 800; color: #1B5E20">Prize claimed!</span><span style="font-size: 13px; color: #2E5E31">{{claimedNote}}</span></div>
+</div>
+<sc-if value="{{d.is0}}" hint-placeholder-val="{{ false }}"><a href="Main.dc.html" style="width: 100%; min-height: 48px; box-sizing: border-box; border-radius: 16px; border: 2px solid #231F20; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; color: #231F20; text-decoration: none">Share the moment</a></sc-if>
+<sc-if value="{{d.is1}}" hint-placeholder-val="{{ false }}"><a href="Card200.dc.html" style="width: 100%; min-height: 48px; box-sizing: border-box; border-radius: 16px; border: 2px solid #231F20; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; color: #231F20; text-decoration: none">Share the moment</a></sc-if>
+<sc-if value="{{d.is2}}" hint-placeholder-val="{{ false }}"><a href="CardYear.dc.html" style="width: 100%; min-height: 48px; box-sizing: border-box; border-radius: 16px; border: 2px solid #231F20; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; color: #231F20; text-decoration: none">Share the moment</a></sc-if>
+</sc-if>
+</div>
+</sc-if>
+
+</div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"streak":{"editor":"range","min":0,"max":230,"step":1,"default":104},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = Math.max(0, Math.min(230, Math.round(this.props.streak ?? 104)));
+const yearDays = 220;
+const tiers = [
+{ at: 100, milestone: '100-day streak', prize: 'Gourmet Snack or Chocolate Box', sub: 'Pick the one you like best.', accent: '#7B2FBE', ink: '#5E2391', bg: '#F6EEFC', circle: '#EAD9F8', tint: '#F3EAFB' },
+{ at: 200, milestone: '200-day streak', prize: 'Desk & Bedside Clock', sub: 'Never miss a morning again.', accent: '#A84F0C', ink: '#8A3F08', bg: '#FDF1E6', circle: '#FAD9B8', tint: '#FDEBDA' },
+{ at: yearDays, milestone: 'Full academic year', prize: '2-in-1 Clock & Study Lamp + Customized Trophy', sub: 'A perfect year deserves the grand prize.', accent: '#8A6400', ink: '#7A5500', bg: '#FFF6DC', circle: '#FBE4A0', tint: '#FDF1CC' }
+];
+const st = Object.assign({ screen: 'list', sel: 0, opened: false, choice: null, claimed: {} }, this.state || {});
+const card = (t, i) => {
+const unlocked = s >= t.at;
+const isClaimed = !!st.claimed[i];
+const nextIdx = tiers.findIndex((x) => s < x.at);
+const isNext = i === nextIdx;
+const status = isClaimed ? 'Claimed' : unlocked ? 'Unlocked · tap to open' : isNext ? (t.at - s) + ' days to go' : 'Locked · Day ' + t.at;
+return {
+filter: unlocked || isNext ? 'none' : 'grayscale(1)',
+opacity: unlocked || isNext ? 1 : 0.5,
+border: unlocked && !isClaimed ? '2px solid ' + t.accent : '1px solid #ECE6E0',
+cardBg: unlocked ? '#FFFFFF' : '#FBFAF9',
+status,
+chipBg: isClaimed ? '#E8F5E9' : unlocked ? t.accent : isNext ? '#FFE9D6' : '#EEEAE6',
+chipInk: isClaimed ? '#1B5E20' : unlocked ? '#FFFFFF' : isNext ? '#8A3B00' : '#555A68'
+};
+};
+const go = (i) => () => this.setState({ screen: 'detail', sel: i, opened: !!st.claimed[i], choice: st.claimed[i] || null });
+const t = tiers[st.sel];
+const prevAt = st.sel === 0 ? 0 : tiers[st.sel - 1].at;
+const unlocked = s >= t.at;
+const isClaimed = !!st.claimed[st.sel];
+const opened = unlocked && st.opened;
+const needChoice = opened && st.sel === 0 && !isClaimed;
+const canClaim = st.sel !== 0 || !!st.choice;
+const cols = ['#E8A317', '#BB2139', '#7B2FBE', '#2BAE8A', '#6EE7F9'];
+const confetti = Array.from({ length: 20 }, (_, k) => ({
+left: ((k * 37 + 5) % 100) + '%',
+w: (6 + (k % 3) * 2) + 'px',
+h: (10 + (k % 4) * 3) + 'px',
+color: cols[k % cols.length],
+radius: k % 3 === 0 ? '50%' : '2px',
+delay: ((k * 0.29) % 2.5).toFixed(2) + 's',
+dur: (3 + (k % 5) * 0.5).toFixed(2) + 's'
+}));
+const unlockedCount = tiers.filter((x) => s >= x.at).length;
+const next = tiers.find((x) => s < x.at);
+const choiceName = st.choice === 'snack' ? 'Gourmet Snack' : 'Chocolate Box';
+const picked = (c) => st.choice === c ? '2.5px solid ' + tiers[0].accent : '1.5px solid #E4DDD6';
+return {
+streak: s,
+unlockedCount,
+pct: Math.min(100, s / yearDays * 100) + '%',
+nextLine: next ? (next.at - s) + ' more days to unlock your ' + next.milestone + ' prize.' : 'You unlocked every prize. Legend!',
+onList: st.screen === 'list',
+onDetail: st.screen === 'detail',
+t0: card(tiers[0], 0),
+t1: card(tiers[1], 1),
+t2: card(tiers[2], 2),
+open0: go(0),
+open1: go(1),
+open2: go(2),
+back: () => this.setState({ screen: 'list' }),
+d: {
+...t,
+is0: st.sel === 0,
+is1: st.sel === 1,
+is2: st.sel === 2,
+toGo: Math.max(0, t.at - s),
+pct: Math.max(0, Math.min(100, (s - prevAt) / (t.at - prevAt) * 100)) + '%'
+},
+isLocked: !unlocked,
+showGift: unlocked && !opened,
+showPrize: opened,
+showConfetti: opened,
+tapGift: () => this.setState({ opened: true }),
+needChoice,
+snackChecked: st.choice === 'snack' ? 'true' : 'false',
+chocoChecked: st.choice === 'choco' ? 'true' : 'false',
+snackBorder: picked('snack'),
+chocoBorder: picked('choco'),
+pickSnack: () => this.setState({ choice: 'snack' }),
+pickChoco: () => this.setState({ choice: 'choco' }),
+showClaim: opened && !isClaimed,
+claimBg: canClaim ? t.accent : '#B9B3AD',
+claimLabel: canClaim ? 'Claim my prize' : 'Pick one to claim',
+claim: () => { if (canClaim) this.setState({ claimed: { ...st.claimed, [st.sel]: st.choice || true } }); },
+claimed: opened && isClaimed,
+claimedNote: st.sel === 0 ? choiceName + ' · [collection details]' : '[Collection details]'
+};
+}
+}
+</script>
+</body>
+</html>
