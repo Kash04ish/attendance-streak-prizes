@@ -29,9 +29,17 @@ button{font-family:inherit}
 @keyframes chipin{from{opacity:0;transform:scale(.4)}}
 @keyframes jiggle{0%,80%,100%{transform:rotate(0)}84%{transform:rotate(-12deg)}88%{transform:rotate(10deg)}92%{transform:rotate(-6deg)}96%{transform:rotate(0)}}
 </style>
-<style>html{background:#EFEFF1;-webkit-tap-highlight-color:transparent}#app{display:flex;justify-content:center}#app>*{flex-shrink:0}
-body{padding-bottom:84px}
-.tour{position:fixed;left:0;right:0;bottom:0;z-index:1000;display:flex;justify-content:center;padding:0 0 env(safe-area-inset-bottom);background:#231F20;font-family:Inter,system-ui,sans-serif}
+<style>html{-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:#E7E4E0;display:flex;align-items:center;justify-content:center;min-height:100vh}
+.phone{width:390px;height:min(844px,calc(100vh - 32px));border:12px solid #141414;border-radius:52px;overflow:hidden;display:flex;flex-direction:column;background:#FFFFFF;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.screen{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+#app{flex:1 0 auto;display:flex;justify-content:center;background:#EFEFF1}
+#app>*{flex-shrink:0}
+body.card #app{align-items:center;background:#1C1B1F}
+@media (max-width:520px){body{display:block}.phone{width:100vw;height:100vh;height:100dvh;border:0;border-radius:0;box-shadow:none}}
+.tour{flex-shrink:0;display:flex;justify-content:center;padding:0 0 env(safe-area-inset-bottom);background:#231F20;font-family:Inter,system-ui,sans-serif}
 .tour-in{width:100%;max-width:430px;box-sizing:border-box;min-height:68px;padding:10px 12px;display:flex;align-items:center;gap:10px}
 .tour a{text-decoration:none}
 .tour-back{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:22px;color:#FFFFFF;font-size:22px}
@@ -42,7 +50,10 @@ body{padding-bottom:84px}
 .tour-next{flex-shrink:0;min-height:44px;padding:0 18px;border-radius:22px;background:#BB2139;color:#FFFFFF;font-size:15px;font-weight:700;display:flex;align-items:center;gap:4px}</style>
 </head>
 <body>
-<div id="app"></div>
+<div class="phone">
+<div class="screen"><div id="app"></div></div>
+<nav class="tour" aria-label="Demo steps"><div class="tour-in"><a class="tour-back" href="index.html" aria-label="Back to Home feed">‹</a><div class="tour-mid"><span class="tour-step">Step 2 of 7</span><span class="tour-name">Attendance leaderboard</span></div><a class="tour-next" href="Main.html" aria-label="Next: 100-day card">Next ›</a></div></nav>
+</div>
 <template id="tpl">
 
 <div style="width: 100%; max-width: 390px; margin: 0 auto; min-height: 1370px; box-sizing: border-box; background: #FFFFFF; font-family: Inter, sans-serif; color: #231F20; display: flex; flex-direction: column">
@@ -234,6 +245,5 @@ rowBg: d.isMine ? '#F8E4E7' : '#FFFFFF'
 }
 </script>
 <script src="dc-lite.js"></script>
-<nav class="tour" aria-label="Demo steps"><div class="tour-in"><a class="tour-back" href="index.html" aria-label="Back to Home feed">‹</a><div class="tour-mid"><span class="tour-step">Step 2 of 7</span><span class="tour-name">Attendance leaderboard</span></div><a class="tour-next" href="Main.html" aria-label="Next: 100-day card">Next ›</a></div></nav>
 </body>
 </html>

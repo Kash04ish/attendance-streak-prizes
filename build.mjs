@@ -7,7 +7,7 @@ const src = path.join(here, 'src');
 const out = path.join(here, 'docs');
 
 const FLOW = [
-  { stem: 'FeedCards', page: 'index.html', name: 'Home feed' },
+  { stem: 'Feed', page: 'index.html', name: 'Home feed' },
   { stem: 'Leaderboard', page: 'Leaderboard.html', name: 'Attendance leaderboard' },
   { stem: 'Main', page: 'Main.html', name: '100-day card' },
   { stem: 'Card200', page: 'Card200.html', name: '200-day card' },
@@ -16,6 +16,7 @@ const FLOW = [
   { stem: 'PrizeList', page: 'prize-list.html', name: 'Prize list' }
 ];
 const pageOf = { Prizes: 'prize-list.html' };
+const CARDS = ['Main', 'Card200', 'CardYear'];
 for (const s of FLOW) pageOf[s.stem] = s.page;
 
 fs.rmSync(out, { recursive: true, force: true });
@@ -24,8 +25,16 @@ for (const f of fs.readdirSync(path.join(src, 'assets'))) fs.copyFileSync(path.j
 fs.copyFileSync(path.join(here, 'dc-lite.js'), path.join(out, 'dc-lite.js'));
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
 
-const TOUR_CSS = `body{padding-bottom:84px}
-.tour{position:fixed;left:0;right:0;bottom:0;z-index:1000;display:flex;justify-content:center;padding:0 0 env(safe-area-inset-bottom);background:#231F20;font-family:Inter,system-ui,sans-serif}
+const TOUR_CSS = `html,body{margin:0;height:100%}
+body{background:#E7E4E0;display:flex;align-items:center;justify-content:center;min-height:100vh}
+.phone{width:390px;height:min(844px,calc(100vh - 32px));border:12px solid #141414;border-radius:52px;overflow:hidden;display:flex;flex-direction:column;background:#FFFFFF;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.screen{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+#app{flex:1 0 auto;display:flex;justify-content:center;background:#EFEFF1}
+#app>*{flex-shrink:0}
+body.card #app{align-items:center;background:#1C1B1F}
+@media (max-width:520px){body{display:block}.phone{width:100vw;height:100vh;height:100dvh;border:0;border-radius:0;box-shadow:none}}
+.tour{flex-shrink:0;display:flex;justify-content:center;padding:0 0 env(safe-area-inset-bottom);background:#231F20;font-family:Inter,system-ui,sans-serif}
 .tour-in{width:100%;max-width:430px;box-sizing:border-box;min-height:68px;padding:10px 12px;display:flex;align-items:center;gap:10px}
 .tour a{text-decoration:none}
 .tour-back{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:22px;color:#FFFFFF;font-size:22px}
@@ -67,15 +76,17 @@ function buildScreen(i) {
 <meta name="theme-color" content="#231F20">
 <title>${title}</title>
 ${helmet.trim()}
-<style>html{background:#EFEFF1;-webkit-tap-highlight-color:transparent}#app{display:flex;justify-content:center}#app>*{flex-shrink:0}
+<style>html{-webkit-tap-highlight-color:transparent}
 ${TOUR_CSS}</style>
 </head>
-<body>
-<div id="app"></div>
+<body${CARDS.includes(stem) ? ' class="card"' : ''}>
+<div class="phone">
+<div class="screen"><div id="app"></div></div>
+${tourBar(i)}
+</div>
 <template id="tpl">${body}</template>
 <script type="text/x-dc" id="logic"${props}>${code}</script>
 <script src="dc-lite.js"></script>
-${tourBar(i)}
 </body>
 </html>
 `;
@@ -126,11 +137,15 @@ ${TOUR_CSS}
 </style>
 </head>
 <body>
+<div class="phone">
+<div class="screen">
 <main>
 <h1>Prizes</h1>
 ${sections}
 </main>
+</div>
 ${tourBar(i)}
+</div>
 </body>
 </html>
 `;

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home feed with grand prize card</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#BB2139}a:hover{color:#8E1A2D}
+button{font-family:inherit}
+.cf{position:absolute;top:-16px}
+@media (prefers-reduced-motion: no-preference){
+.bob{animation:bob 2.6s ease-in-out infinite}
+.wobble{transform-origin:50% 100%;animation:wobble 2.6s ease-in-out 1s infinite}
+.tw{transform-box:fill-box;transform-origin:center;animation:tw 2.2s ease-in-out infinite}
+.rays{animation:spin 20s linear infinite}
+.cf{animation:fall linear infinite}
+.pop{animation:pop .7s cubic-bezier(.3,1.6,.5,1) .3s both}
+}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes wobble{0%,58%,100%{transform:rotate(0)}64%{transform:rotate(-9deg)}70%{transform:rotate(8deg)}76%{transform:rotate(-5deg)}82%{transform:rotate(3deg)}88%{transform:rotate(0)}}
+@keyframes tw{0%,100%{opacity:.2;transform:scale(.5)}50%{opacity:1;transform:scale(1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(170px) rotate(360deg)}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}}
+</style>
+</helmet>
+<div style="width: 390px; box-sizing: border-box; padding-bottom: 76px; position: relative; overflow: hidden; background: #EFEFF1; font-family: Inter, sans-serif; color: #231F20; display: flex; flex-direction: column; gap: 8px">
+<div style="background: #FFFFFF; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<div style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; background: #5B6BBF; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">PD</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; justify-content: space-between; gap: 8px; align-items: center"><span style="font-size: 14px; font-weight: 700; text-transform: uppercase">Priya Desai</span><span style="flex-shrink: 0; padding: 3px 8px; border-radius: 10px; background: #FFF4DB; color: #8A5A00; font-size: 11px; font-weight: 700">Offline HW</span></div>
+<div style="display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: #6B6F78"><span>Teacher · 25 Nov 2026, 1:31 PM</span><span>Info. Technology</span></div>
+</div>
+</div>
+<span style="font-size: 16px">PB1 exam conducted</span>
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #555A68"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6F78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg>Due 25 Nov</span><span style="padding: 4px 10px; border-radius: 12px; background: #FDECEE; color: #A11B32; font-size: 12px; font-weight: 800">NOT SUBMITTED</span></div>
+</div>
+<div class="pop" style="position: relative; height: 156px; flex-shrink: 0; overflow: hidden; background: #FFF6DC; border-top: 1px solid #F3E3B5; border-bottom: 1px solid #F3E3B5">
+<div style="position: absolute; right: -34px; top: -16px; width: 176px; height: 176px; border-radius: 50%; background: #FBE4A0; overflow: hidden">
+<svg class="rays" width="176" height="176" viewBox="0 0 176 176" aria-hidden="true" style="position: absolute; inset: 0">
+<path d="M88 88 L80 0 L96 0 Z M88 88 L176 80 L176 96 Z M88 88 L96 176 L80 176 Z M88 88 L0 96 L0 80 Z M88 88 L144 18 L156 30 Z M88 88 L158 146 L146 158 Z M88 88 L32 158 L18 146 Z M88 88 L18 30 L30 18 Z" fill="#FFFFFF" opacity="0.45"></path>
+</svg>
+</div>
+<div aria-hidden="true" style="position: absolute; right: 0; top: 0; width: 170px; height: 140px; pointer-events: none">
+<sc-for list="{{confetti}}" as="c" hint-placeholder-count="10">
+<span class="cf" style="left: {{c.left}}; width: {{c.w}}; height: {{c.h}}; background: {{c.color}}; border-radius: {{c.radius}}; animation-delay: {{c.delay}}; animation-duration: {{c.dur}}"></span>
+</sc-for>
+</div>
+<svg width="170" height="140" viewBox="0 0 170 140" aria-hidden="true" style="position: absolute; right: 0; top: 0">
+<path class="tw" d="M30 30 L33 39 L42 42 L33 45 L30 54 L27 45 L18 42 L27 39 Z" fill="#E8A317"></path>
+<path class="tw" style="animation-delay: .9s" d="M150 104 L152 110 L158 112 L152 114 L150 120 L148 114 L142 112 L148 110 Z" fill="#E8A317"></path>
+</svg>
+<div class="bob" style="position: absolute; right: 22px; top: 20px; width: 100px; height: 98px">
+<img class="wobble" src="/_blob/2b83505d0d1418cc18d66cd32897702a" alt="Grand surprise gift" style="width: 100px; height: 97px">
+</div>
+<div style="position: relative; height: 100%; box-sizing: border-box; padding: 18px 16px; width: 230px; display: flex; flex-direction: column; justify-content: center; gap: 6px">
+<span style="font-size: 13px; color: #7A5500">A perfect attendance year</span>
+<span style="font-size: 19px; font-weight: 800; line-height: 1.2">Grand surprise unlocked!</span>
+<a href="Leaderboard.dc.html" style="align-self: flex-start; margin-top: 6px; min-height: 38px; box-sizing: border-box; padding: 0 18px; border-radius: 19px; background: #8A6400; color: #FFFFFF; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 6px; text-decoration: none"><span>View Streak</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></a>
+</div>
+</div>
+<div style="background: #FFFFFF; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<div style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; background: #A0526B; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">NK</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; justify-content: space-between; gap: 8px; align-items: center"><span style="font-size: 14px; font-weight: 700; text-transform: uppercase">Neha Kulkarni</span><span style="flex-shrink: 0; padding: 3px 8px; border-radius: 10px; background: #FFF4DB; color: #8A5A00; font-size: 11px; font-weight: 700">Offline HW</span></div>
+<div style="display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: #6B6F78"><span>Principal · 25 Nov 2026, 1:21 PM</span><span>Social Science</span></div>
+</div>
+</div>
+<span style="font-size: 12px; font-weight: 700; letter-spacing: .6px; color: #555A68">TODAY'S TEACHING</span>
+<span style="font-size: 16px">PB1 Examination was conducted.</span>
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #555A68"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6F78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg>Due 25 Nov</span><span style="padding: 4px 10px; border-radius: 12px; background: #FDECEE; color: #A11B32; font-size: 12px; font-weight: 800">NOT SUBMITTED</span></div>
+</div>
+<div style="position: relative; height: 122px; flex-shrink: 0; overflow: hidden; background: #FBF3E8; border-top: 1px solid #F1E3CF">
+<div style="position: absolute; right: -40px; top: -14px; width: 160px; height: 160px; border-radius: 50%; background: #F6E4C6"></div>
+<div style="position: relative; padding: 18px 16px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #7A5500">Appreciate your teachers</span>
+<span style="font-size: 19px; font-weight: 800">Kudos</span>
+<button style="align-self: flex-start; margin-top: 4px; min-height: 36px; padding: 0 18px; border: 0; border-radius: 18px; background: #8A6400; color: #FFFFFF; font-size: 15px; font-weight: 700; cursor: pointer">Open ›</button>
+</div>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 68px; background: #F4F4F6; border-top: 1px solid #E4E1E1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center">
+<a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: #BB2139; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#BB2139" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg>Home</a>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; color: #6B6F78; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8A8E97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"></rect><path d="M4 11h16"></path><path d="M7 21v-3M17 21v-3"></path></svg>Transport</a>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; color: #6B6F78; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8A8E97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 8h12M14 21L6 13h3a5 5 0 0 0 0-10"></path></svg>Fee</a>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; color: #6B6F78; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8A8E97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4"></path><path d="M12 17h.01"></path></svg>Help</a>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; color: #6B6F78; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8A8E97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l3-8h12l3 8"></path><path d="M3 13v6h18v-6"></path><path d="M3 13h5l1 2h6l1-2h5"></path></svg>Explore</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const cols = ['#E8A317', '#BB2139', '#7B2FBE', '#2BAE8A', '#FFFFFF'];
+const confetti = Array.from({ length: 10 }, (_, i) => ({
+left: ((i * 41 + 7) % 100) + '%',
+w: (5 + (i % 3)) + 'px',
+h: (8 + (i % 3) * 2) + 'px',
+color: cols[i % cols.length],
+radius: i % 3 === 0 ? '50%' : '2px',
+delay: ((i * 0.53) % 3).toFixed(2) + 's',
+dur: (2.6 + (i % 4) * 0.5).toFixed(2) + 's'
+}));
+return { confetti };
+}
+}
+</script>
+</body>
+</html>

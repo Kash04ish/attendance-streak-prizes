@@ -171,7 +171,7 @@
       if (!screen) return;
       screen.style.zoom = '';
       var w = screen.offsetWidth;
-      var avail = document.documentElement.clientWidth;
+      var avail = root.clientWidth || document.documentElement.clientWidth;
       if (w > avail) screen.style.zoom = String(avail / w);
     }
     draw();
