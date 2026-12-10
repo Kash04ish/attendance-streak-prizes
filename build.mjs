@@ -17,6 +17,7 @@ const FLOW = [
 ];
 const pageOf = { Prizes: 'prize-list.html' };
 const CARDS = ['Main', 'Card200', 'CardYear'];
+const V = '?v=' + Date.now().toString(36);
 for (const s of FLOW) pageOf[s.stem] = s.page;
 
 fs.rmSync(out, { recursive: true, force: true });
@@ -47,13 +48,13 @@ body.card #app{align-items:center;background:#1C1B1F}
 function tourBar(i) {
   const prev = FLOW[i - 1];
   const next = FLOW[i + 1];
-  const back = prev ? `<a class="tour-back" href="${prev.page}" aria-label="Back to ${prev.name}">‹</a>` : '<a class="tour-back" aria-disabled="true">‹</a>';
-  const fwd = next ? `<a class="tour-next" href="${next.page}" aria-label="Next: ${next.name}">Next ›</a>` : `<a class="tour-next" href="${FLOW[0].page}">Start over</a>`;
+  const back = prev ? `<a class="tour-back" href="${prev.page}${V}" aria-label="Back to ${prev.name}">‹</a>` : '<a class="tour-back" aria-disabled="true">‹</a>';
+  const fwd = next ? `<a class="tour-next" href="${next.page}${V}" aria-label="Next: ${next.name}">Next ›</a>` : `<a class="tour-next" href="${FLOW[0].page}${V}">Start over</a>`;
   return `<nav class="tour" aria-label="Demo steps"><div class="tour-in">${back}<div class="tour-mid"><span class="tour-step">Step ${i + 1} of ${FLOW.length}</span><span class="tour-name">${FLOW[i].name}</span></div>${fwd}</div></nav>`;
 }
 
 function rewrite(html) {
-  html = html.replace(/href="([A-Za-z0-9_-]+)\.dc\.html"/g, (_, s) => `href="${pageOf[s] || 'index.html'}"`);
+  html = html.replace(/href="([A-Za-z0-9_-]+)\.dc\.html"/g, (_, s) => `href="${pageOf[s] || 'index.html'}${V}"`);
   return html.replace(/\/_blob\/([a-f0-9]+)/g, 'assets/$1.png');
 }
 
@@ -86,7 +87,7 @@ ${tourBar(i)}
 </div>
 <template id="tpl">${body}</template>
 <script type="text/x-dc" id="logic"${props}>${code}</script>
-<script src="dc-lite.js"></script>
+<script src="dc-lite.js${V}"></script>
 </body>
 </html>
 `;
