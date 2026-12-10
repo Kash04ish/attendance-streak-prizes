@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#BB2139">
+<meta name="theme-color" content="#231F20">
 <title>100-day attendance streak</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
@@ -25,7 +25,17 @@ a{color:#2B1A0E}a:hover{color:#BB2139}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes stamp{from{opacity:0;transform:scale(2.2) rotate(-14deg)}}
 </style>
-<style>html{background:#EFEFF1;-webkit-tap-highlight-color:transparent}#app{display:flex;justify-content:center}#app>*{flex-shrink:0}</style>
+<style>html{background:#EFEFF1;-webkit-tap-highlight-color:transparent}#app{display:flex;justify-content:center}#app>*{flex-shrink:0}
+body{padding-bottom:84px}
+.tour{position:fixed;left:0;right:0;bottom:0;z-index:1000;display:flex;justify-content:center;padding:0 0 env(safe-area-inset-bottom);background:#231F20;font-family:Inter,system-ui,sans-serif}
+.tour-in{width:100%;max-width:430px;box-sizing:border-box;min-height:68px;padding:10px 12px;display:flex;align-items:center;gap:10px}
+.tour a{text-decoration:none}
+.tour-back{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:22px;color:#FFFFFF;font-size:22px}
+.tour-back[aria-disabled=true]{visibility:hidden}
+.tour-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.tour-step{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#C9C5C6}
+.tour-name{font-size:15px;font-weight:700;color:#FFFFFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tour-next{flex-shrink:0;min-height:44px;padding:0 18px;border-radius:22px;background:#BB2139;color:#FFFFFF;font-size:15px;font-weight:700;display:flex;align-items:center;gap:4px}</style>
 </head>
 <body>
 <div id="app"></div>
@@ -66,7 +76,7 @@ a{color:#2B1A0E}a:hover{color:#BB2139}
 </div>
 </div>
 <div class="rise d5" style="font-size: 12px; font-weight: 600; color: #5C4A3C; position: relative">Reached on [date] · Academic year [2026–27]</div>
-<a href="Prizes.html" style="position: absolute; right: 16px; bottom: 16px; min-height: 44px; box-sizing: border-box; padding: 0 18px; border-radius: 22px; background: rgba(0, 0, 0, 0.6); color: #FFFFFF; font-size: 14px; font-weight: 700; display: flex; align-items: center; text-decoration: none">Done</a>
+<a href="index.html" style="position: absolute; right: 16px; bottom: 16px; min-height: 44px; box-sizing: border-box; padding: 0 18px; border-radius: 22px; background: rgba(0, 0, 0, 0.6); color: #FFFFFF; font-size: 14px; font-weight: 700; display: flex; align-items: center; text-decoration: none">Done</a>
 </div>
 </template>
 <script type="text/x-dc" id="logic" data-props='{"$preview":{"width":540,"height":675}}'>
@@ -90,5 +100,6 @@ return { count: this.state && this.state.n != null ? this.state.n : 100 };
 }
 </script>
 <script src="dc-lite.js"></script>
+<nav class="tour" aria-label="Demo steps"><div class="tour-in"><a class="tour-back" href="Leaderboard.html" aria-label="Back to Attendance leaderboard">‹</a><div class="tour-mid"><span class="tour-step">Step 3 of 7</span><span class="tour-name">100-day card</span></div><a class="tour-next" href="Card200.html" aria-label="Next: 200-day card">Next ›</a></div></nav>
 </body>
 </html>
